@@ -8,16 +8,18 @@ import org.springframework.stereotype.Component;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 
 @Component
 public class JwtUtil {
     // Foi mal pelo hardcode
-    private final String SECRET_KEY = "aRXY0voqHEJG6nuZOPgm4KCDKlvNFMPp"; 
+    private final String SECRET_KEY = "gBFuKmpNpSPlg4lOS5RIDmrM5QLHtqV5A7UajLt/Cpc="; 
     private final long EXPIRATION_TIME = 86400000; // 24h
 
     private Key getSigningKey() {
-        return Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
+    byte[] keyBytes = Decoders.BASE64.decode(SECRET_KEY);
+    return Keys.hmacShaKeyFor(keyBytes);
     }
 
     public String generateToken(String username) {
